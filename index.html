@@ -339,6 +339,24 @@ a{color:inherit}
 .rule-main strong{font-weight:800;color:var(--head)}
 .rule-sub{margin:3px 0 0;font-size:16px;font-weight:600;line-height:1.5;color:var(--text-soft)}
 
+/* ---------- 직급 달성 보너스 ---------- */
+.rank-list{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.rank{background:var(--tile-bg);border:1.5px solid var(--tile-edge);border-radius:16px;padding:12px 14px;min-width:0}
+.rank-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin-bottom:6px}
+.rank-name{display:flex;align-items:center;gap:8px;margin:0;font-family:"Do Hyeon",Pretendard,sans-serif;font-weight:400;font-size:25px;line-height:1.25;color:var(--head);letter-spacing:0}
+.rank-name::before{content:"";flex:none;width:9px;height:9px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.rank-bonus-box{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:auto;min-width:0;max-width:100%}
+.rb-k{font-size:15px;font-weight:700;line-height:1.3;color:var(--text-soft);letter-spacing:0}
+.rank-bonus{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;max-width:100%;margin:0;padding:5px 12px;border-radius:12px;background:linear-gradient(155deg,#F1DC98,#D9B54A);border:1.5px solid var(--gold);color:#3A0E1A;font-size:18px;font-weight:800;line-height:1.35}
+.rb-pro{display:inline-block;padding:1px 8px;border-radius:8px;background:#4A1220;color:#FAF0D0;font-size:14.5px;font-weight:800;line-height:1.45}
+.rank-bonus.is-none{background:transparent;border-style:dashed;border-color:var(--gold-line);color:var(--text-soft)}
+.rank-grid{margin:0;display:block}
+.rank-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 2px;border-top:1px dashed var(--line)}
+.rank-row dt{flex:none;font-size:17px;font-weight:700;line-height:1.4;color:var(--text-soft)}
+.rank-row dd{margin:0;text-align:right;font-size:19px;font-weight:800;line-height:1.4;color:var(--head);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rank-row dd.rank-gen{color:var(--gold-text)}
+.rank-note{margin:12px 0 0;font-size:16px;font-weight:600;line-height:1.55;color:var(--text-soft)}
+
 /* ---------- 안내 ---------- */
 .notice{
   display:flex;align-items:flex-start;gap:10px;
@@ -541,6 +559,7 @@ a{color:inherit}
   .sheet{padding:18px 18px}
   .pkg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rules{grid-template-columns:1fr 1fr}
+  .rank-list{grid-template-columns:1fr 1fr}
   .hero{padding-top:28px}
   .tab{flex-direction:row;gap:8px;min-height:60px;font-size:18px}
 }
@@ -662,6 +681,104 @@ a{color:inherit}
               <p class="rule-sub">2진 조직 플랜 · A(좌) / B(우) 배치</p>
             </div>
           </div>
+        </div>
+
+        <div class="sheet">
+          <h2 class="h-sec">직급 달성 보너스 &amp; 추천매칭 적용세대</h2>
+          <p class="lead">직급별 기준과 달성 보너스, 추천매칭 적용세대를 한눈에 정리했어요.</p>
+          <div class="rank-list">
+            <article class="rank">
+              <div class="rank-head">
+                <h3 class="rank-name">딜러</h3>
+                <div class="rank-bonus-box">
+                  <span class="rb-k">직급달성 보너스</span>
+                  <p class="rank-bonus is-none">—</p>
+                </div>
+              </div>
+              <dl class="rank-grid">
+                <div class="rank-row"><dt>본인매출</dt><dd>$1,600</dd></div>
+                <div class="rank-row"><dt>산하직급</dt><dd>회원 1:1</dd></div>
+                <div class="rank-row"><dt>소실적 합계</dt><dd>$1,600</dd></div>
+                <div class="rank-row"><dt>추천매칭 세대</dt><dd class="rank-gen">3세대</dd></div>
+              </dl>
+            </article>
+            <article class="rank">
+              <div class="rank-head">
+                <h3 class="rank-name">매니저</h3>
+                <div class="rank-bonus-box">
+                  <span class="rb-k">직급달성 보너스</span>
+                  <p class="rank-bonus">$500 <span class="rb-pro">프로모션</span></p>
+                </div>
+              </div>
+              <dl class="rank-grid">
+                <div class="rank-row"><dt>본인매출</dt><dd>$1,600</dd></div>
+                <div class="rank-row"><dt>산하직급</dt><dd>딜러 2:1</dd></div>
+                <div class="rank-row"><dt>소실적 합계</dt><dd>$10,000</dd></div>
+                <div class="rank-row"><dt>추천매칭 세대</dt><dd class="rank-gen">4세대</dd></div>
+              </dl>
+            </article>
+            <article class="rank">
+              <div class="rank-head">
+                <h3 class="rank-name">슈퍼매니저</h3>
+                <div class="rank-bonus-box">
+                  <span class="rb-k">직급달성 보너스</span>
+                  <p class="rank-bonus">$1,000 <span class="rb-pro">프로모션</span></p>
+                </div>
+              </div>
+              <dl class="rank-grid">
+                <div class="rank-row"><dt>본인매출</dt><dd>$1,600</dd></div>
+                <div class="rank-row"><dt>산하직급</dt><dd>매니저 2:1</dd></div>
+                <div class="rank-row"><dt>소실적 합계</dt><dd>$50,000</dd></div>
+                <div class="rank-row"><dt>추천매칭 세대</dt><dd class="rank-gen">5세대</dd></div>
+              </dl>
+            </article>
+            <article class="rank">
+              <div class="rank-head">
+                <h3 class="rank-name">마스터</h3>
+                <div class="rank-bonus-box">
+                  <span class="rb-k">직급달성 보너스</span>
+                  <p class="rank-bonus">$10,000</p>
+                </div>
+              </div>
+              <dl class="rank-grid">
+                <div class="rank-row"><dt>본인매출</dt><dd>$4,000</dd></div>
+                <div class="rank-row"><dt>산하직급</dt><dd>슈퍼매니저 2:2</dd></div>
+                <div class="rank-row"><dt>소실적 합계</dt><dd>$250,000</dd></div>
+                <div class="rank-row"><dt>추천매칭 세대</dt><dd class="rank-gen">6세대</dd></div>
+              </dl>
+            </article>
+            <article class="rank">
+              <div class="rank-head">
+                <h3 class="rank-name">그랜드마스터</h3>
+                <div class="rank-bonus-box">
+                  <span class="rb-k">직급달성 보너스</span>
+                  <p class="rank-bonus">$50,000 또는 Benz E class</p>
+                </div>
+              </div>
+              <dl class="rank-grid">
+                <div class="rank-row"><dt>본인매출</dt><dd>$8,000</dd></div>
+                <div class="rank-row"><dt>산하직급</dt><dd>마스터 3:2</dd></div>
+                <div class="rank-row"><dt>소실적 합계</dt><dd>$1,250,000</dd></div>
+                <div class="rank-row"><dt>추천매칭 세대</dt><dd class="rank-gen">7세대</dd></div>
+              </dl>
+            </article>
+            <article class="rank">
+              <div class="rank-head">
+                <h3 class="rank-name">슈퍼그랜드마스터</h3>
+                <div class="rank-bonus-box">
+                  <span class="rb-k">직급달성 보너스</span>
+                  <p class="rank-bonus">$100,000 또는 Benz S class</p>
+                </div>
+              </div>
+              <dl class="rank-grid">
+                <div class="rank-row"><dt>본인매출</dt><dd>$16,000</dd></div>
+                <div class="rank-row"><dt>산하직급</dt><dd>그랜드마스터 3:2</dd></div>
+                <div class="rank-row"><dt>소실적 합계</dt><dd>$6,250,000</dd></div>
+                <div class="rank-row"><dt>추천매칭 세대</dt><dd class="rank-gen">8세대</dd></div>
+              </dl>
+            </article>
+          </div>
+          <p class="rank-note">본사 마케팅 플랜 표 기준 · 수익·지급 보장 아님 · $100 입문은 직급·추천매칭 제외 · 딜러 소실적 $1,600은 후속 안내표 기준</p>
         </div>
 
         <aside class="notice">
