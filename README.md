@@ -1,6 +1,6 @@
-# 레인메이커스 팝콘 가이드
+# RAINSMAKER 팝콘 가이드
 
-레인메이커스 스튜디오 POPCORN 패키지·후원수당 안내, 구매 4단계, 온라인 진입 신청서를 담은 독립 홈페이지입니다.
+RAINSMAKER STUDIO POPCORN 패키지·후원수당 안내, 구매 4단계, 온라인 진입 신청서를 담은 독립 홈페이지입니다.
 
 - 사이트: https://yehulife-cpu.github.io/bookish-robot/
 - 구성: `index.html` (단일 페이지), `og-image.png` (카카오톡·SNS 공유 미리보기 이미지)
