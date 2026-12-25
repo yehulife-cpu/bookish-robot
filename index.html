@@ -1387,6 +1387,7 @@ a{color:inherit}
       if (!f) return;
       var onEdit = function () {
         if (f === smsTo || f === smsName || f === smsPhone) f.removeAttribute('aria-invalid');
+        if (smsMsg && smsMsg.classList.contains('is-error')) smsShowMsg('', false);
         smsSyncHref();
       };
       f.addEventListener('input', onEdit);
