@@ -477,6 +477,27 @@ a{color:inherit}
 }
 .primary-btn:active{transform:translateY(1px) scale(.995);filter:brightness(.95)}
 
+/* ---------- 문자로 진입 신청서 보내기 ---------- */
+.sms-card{border-width:2px;border-color:var(--gold)}
+.sms-card .lead{margin-top:6px}
+.sms-card .field input,.sms-card .field select,.sms-card .field textarea{font-size:18px}
+.field-help{margin:0;font-size:16px;line-height:1.45;color:var(--text-soft)}
+.sms-send-btn{text-decoration:none}
+.secondary-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;
+  margin-top:10px;padding:10px 16px;border-radius:16px;
+  border:2px solid var(--gold-line);background:var(--tile-bg);color:var(--head);
+  font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .08s ease,filter .12s ease;
+}
+.secondary-btn:active{transform:scale(.985);filter:brightness(.95)}
+.sms-note{
+  margin:12px 0 0;padding:10px 12px;border-radius:12px;
+  background:var(--tile-bg);border:1px solid var(--line);
+  font-size:16px;line-height:1.5;color:var(--text-soft);
+}
+
 .roster-summary{margin:2px 0 2px;font-size:18px;font-weight:800;color:var(--head)}
 .roster-hint{margin:0 0 10px;font-size:17px;font-weight:500;color:var(--text-soft)}
 .roster-hint strong{font-weight:800;color:var(--text);}
@@ -871,8 +892,55 @@ a{color:inherit}
 
       <!-- 3. 진입 접수 -->
       <section id="panel-intake" class="panel" role="tabpanel" aria-labelledby="tab-intake" tabindex="0" hidden>
+        <form class="sheet sms-card" id="sms-form" novalidate autocomplete="off">
+          <h2 class="h-sec">문자로 진입 신청서 보내기</h2>
+          <p class="lead">받는 분 번호를 입력하고 ‘메시지 보내기’를 누르면 휴대폰 문자 앱에 신청서 내용이 채워져 열려요.</p>
+
+          <div class="field">
+            <label for="sms-to">보낼 곳 전화번호<span class="req" aria-hidden="true">필수</span></label>
+            <input id="sms-to" name="sms_to" type="tel" inputmode="tel" autocomplete="off" placeholder="010-1234-5678" enterkeyhint="next" required>
+            <p class="field-help" id="sms-to-help">신청서를 받을 담당자/추천인 휴대폰 번호를 입력하세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="sms-name">신청자 성함<span class="req" aria-hidden="true">필수</span></label>
+            <input id="sms-name" name="sms_name" type="text" autocomplete="name" placeholder="홍길동" enterkeyhint="next" required>
+          </div>
+
+          <div class="field">
+            <label for="sms-phone">신청자 연락처<span class="req" aria-hidden="true">필수</span></label>
+            <input id="sms-phone" name="sms_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" enterkeyhint="next" required>
+          </div>
+
+          <div class="field">
+            <label for="sms-pkg">희망 패키지</label>
+            <div class="select-wrap">
+              <select id="sms-pkg" name="sms_pkg">
+                <option value="$100 입문">$100 입문</option>
+                <option value="$400 · 0.25P">$400 · 0.25P</option>
+                <option value="$800 · NFT 0.5P">$800 · NFT 0.5P</option>
+                <option value="$1,600 · NFT 1.0P">$1,600 · NFT 1.0P</option>
+                <option value="$2,400 · NFT 1.5P">$2,400 · NFT 1.5P</option>
+                <option value="$3,200 · NFT 2.0P">$3,200 · NFT 2.0P</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sms-memo">추천인 / 메모<span class="opt">(선택)</span></label>
+            <input id="sms-memo" name="sms_memo" type="text" autocomplete="off" placeholder="추천인 이름이나 전하실 말씀" enterkeyhint="done">
+          </div>
+
+          <p class="form-msg" id="sms-msg" role="status" aria-live="polite"></p>
+
+          <a class="primary-btn sms-send-btn" id="sms-send" href="sms:">메시지 보내기 →</a>
+          <button class="secondary-btn" type="button" id="sms-copy">신청 내용 복사</button>
+
+          <p class="sms-note">입력한 정보는 서버에 저장되지 않고, 휴대폰 문자 앱으로만 바로 전달돼요.</p>
+        </form>
+
         <div class="sheet" id="intake-online">
-          <h2 class="h-sec">온라인 진입 신청서</h2>
+          <h2 class="h-sec">구글 설문지로 접수하기</h2>
           <p class="lead">아래 버튼을 누르면 구글 설문지가 열려요. 적어 주신 내용은 담당자만 비공개로 확인하고, 차례대로 연락드려요.</p>
           <div class="ext-links ext-links-primary">
             <a class="ext-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdPrOYbEa8OpF73YT5egWDAYpQVYVoBqHhtGpws5HgQoJLySw/viewform" target="_blank" rel="noopener">온라인 진입 신청서 열기 →</a>
@@ -886,7 +954,7 @@ a{color:inherit}
             <li><strong>담당자 연락</strong> — 담당자가 확인한 뒤 안내드려요.</li>
             <li><strong>진입 진행</strong> — 위 ‘구매 4단계’ 순서대로 함께 진행해요.</li>
           </ol>
-          <p class="lead" style="margin:12px 0 0">신청서는 구글 설문지로만 접수되고, 이 페이지에는 개인정보가 저장되지 않아요.</p>
+          <p class="lead" style="margin:12px 0 0">신청서는 문자나 구글 설문지로 접수되고, 이 페이지에는 개인정보가 저장되지 않아요.</p>
         </div>
       </section>
 
@@ -1189,6 +1257,148 @@ a{color:inherit}
     if (resetBtn) resetBtn.classList.add('armed');
     if (resetText) resetText.textContent = '한 번 더 누르면 모두 지워져요';
     resetArmTimer = setTimeout(disarmReset, 4000);
+  }
+
+  /* ---------- 문자로 진입 신청서 보내기 ---------- */
+  var smsForm = document.getElementById('sms-form');
+  if (smsForm) {
+    var smsTo = document.getElementById('sms-to');
+    var smsName = document.getElementById('sms-name');
+    var smsPhone = document.getElementById('sms-phone');
+    var smsPkg = document.getElementById('sms-pkg');
+    var smsMemo = document.getElementById('sms-memo');
+    var smsSend = document.getElementById('sms-send');
+    var smsCopy = document.getElementById('sms-copy');
+    var smsMsg = document.getElementById('sms-msg');
+
+    var smsDigits = function (v) { return String(v || '').replace(/[^0-9]/g, ''); };
+
+    function smsShowMsg(text, isError) {
+      if (!smsMsg) return;
+      smsMsg.textContent = text;
+      smsMsg.classList.toggle('is-error', !!isError);
+    }
+
+    function smsBuildText() {
+      var pkg = smsPkg ? smsPkg.value : '';
+      var memo = smsMemo ? smsMemo.value.replace(/\s+/g, ' ').trim() : '';
+      return [
+        '[RAINSMAKER 팝콘 진입 신청]',
+        '성함: ' + (smsName ? smsName.value.trim() : ''),
+        '연락처: ' + (smsPhone ? smsPhone.value.trim() : ''),
+        '희망 패키지: ' + pkg,
+        '추천인/메모: ' + (memo || '없음')
+      ].join('\n');
+    }
+
+    function smsBuildUri() {
+      var digits = smsDigits(smsTo ? smsTo.value : '');
+      var sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?';
+      return 'sms:' + digits + sep + 'body=' + encodeURIComponent(smsBuildText());
+    }
+
+    function smsValidate(needRecipient) {
+      var order = [];
+      if (needRecipient && smsDigits(smsTo.value).length < 9) order.push('to');
+      if (!smsName.value.trim()) order.push('name');
+      if (!smsPhone.value.trim()) order.push('phone');
+      if (!order.length) return true;
+
+      [smsTo, smsName, smsPhone].forEach(function (f) { if (f) f.removeAttribute('aria-invalid'); });
+      if (order.indexOf('to') >= 0) smsTo.setAttribute('aria-invalid', 'true');
+      if (order.indexOf('name') >= 0) smsName.setAttribute('aria-invalid', 'true');
+      if (order.indexOf('phone') >= 0) smsPhone.setAttribute('aria-invalid', 'true');
+
+      var first = order[0];
+      if (first === 'to') {
+        smsShowMsg('받을 곳 전화번호를 숫자 9자리 이상으로 입력해 주세요.', true);
+        smsTo.focus();
+      } else if (first === 'name') {
+        smsShowMsg('신청자 성함을 입력해 주세요.', true);
+        smsName.focus();
+      } else {
+        smsShowMsg('신청자 연락처를 입력해 주세요.', true);
+        smsPhone.focus();
+      }
+      return false;
+    }
+
+    function smsSyncHref() {
+      if (!smsSend) return;
+      var ready = smsDigits(smsTo.value).length >= 9 && smsName.value.trim() && smsPhone.value.trim();
+      smsSend.setAttribute('href', ready ? smsBuildUri() : 'sms:');
+    }
+
+    function smsCopyFallback(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    if (smsSend) {
+      smsSend.addEventListener('click', function (ev) {
+        if (!smsValidate(true)) {
+          ev.preventDefault();
+          return;
+        }
+        smsSend.setAttribute('href', smsBuildUri());
+        smsShowMsg('휴대폰 문자 앱으로 이동해요. 내용을 확인한 뒤 보내기를 눌러 주세요.', false);
+      });
+    }
+
+    if (smsCopy) {
+      smsCopy.addEventListener('click', function () {
+        if (!smsValidate(false)) return;
+        var text = smsBuildText();
+        var done = function () {
+          smsShowMsg('신청 내용을 복사했어요', false);
+          toast('신청 내용을 복사했어요');
+        };
+        var fail = function () {
+          if (smsCopyFallback(text)) done();
+          else smsShowMsg('복사가 안 됐어요. 화면의 내용을 길게 눌러 직접 복사해 주세요.', true);
+        };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fail);
+          } else {
+            fail();
+          }
+        } catch (e) {
+          fail();
+        }
+      });
+    }
+
+    [smsTo, smsName, smsPhone, smsPkg, smsMemo].forEach(function (f) {
+      if (!f) return;
+      var onEdit = function () {
+        if (f === smsTo || f === smsName || f === smsPhone) f.removeAttribute('aria-invalid');
+        smsSyncHref();
+      };
+      f.addEventListener('input', onEdit);
+      f.addEventListener('change', onEdit);
+    });
+
+    smsForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (smsSend) smsSend.click();
+    });
+
+    smsSyncHref();
   }
 
   /* ---------- 탭 ---------- */
